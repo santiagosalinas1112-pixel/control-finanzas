@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Mi Control Financiero</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">$</div>
+      <div>
+        <p class="eyebrow">Tu dinero, más claro</p>
+        <h1>Control de Finanzas</h1>
+        <p class="subtitle">Registra tus ingresos y gastos al instante.</p>
+      </div>
+    </header>
+
+    <section class="resumen" aria-label="Resumen de tus finanzas">
+      <article class="card balance-card">
+        <span class="card-label">Balance total</span>
+        <p class="balance-amount" id="balance">$0.00</p>
+        <span class="balance-caption">Ingresos menos gastos</span>
+      </article>
+      <article class="card">
+        <span class="card-label">Ingresos</span>
+        <p class="summary-amount income-amount" id="total-ingresos">$0.00</p>
+        <span class="summary-caption">Dinero que recibiste</span>
+      </article>
+      <article class="card">
+        <span class="card-label">Gastos</span>
+        <p class="summary-amount expense-amount" id="total-gastos">$0.00</p>
+        <span class="summary-caption">Dinero que utilizaste</span>
+      </article>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Nuevo movimiento</p>
+          <h2 id="form-title">Registra una transacción</h2>
+        </div>
+      </div>
+      <form id="form-movimiento">
+        <div class="field description-field">
+          <label for="descripcion">Descripción</label>
+          <input
+            type="text"
+            id="descripcion"
+            name="descripcion"
+            placeholder="Ej. Almuerzo, pago de nómina..."
+            maxlength="80"
+            autocomplete="off"
+            required
+          >
+        </div>
+        <div class="field">
+          <label for="monto">Monto (COP)</label>
+          <div class="amount-input">
+            <span aria-hidden="true">$</span>
+            <input
+              type="text"
+              id="monto"
+              name="monto"
+              placeholder="Ej. 1.250.000"
+              inputmode="decimal"
+              autocomplete="off"
+              required
+            >
+          </div>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo">
+            <option value="gasto">Gasto</option>
+            <option value="ingreso">Ingreso</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria">
+            <option value="Comida">Comida</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Hogar">Hogar</option>
+            <option value="Trabajo">Trabajo / Ingresos</option>
+            <option value="Ocio">Ocio</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <button class="add-button" type="submit">
+          <span aria-hidden="true">+</span>
+          Agregar movimiento
+        </button>
+      </form>
+      <p class="form-note">Montos en pesos colombianos (COP). Se guardan en este dispositivo.</p>
+      <p class="status-message" id="mensaje" role="alert" hidden></p>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <div class="section-heading historial-header">
+        <div>
+          <p class="eyebrow">Actividad</p>
+          <h2 id="history-title">Historial de movimientos</h2>
+        </div>
+        <div class="history-controls">
+          <div class="filters">
+            <select id="filtro-tipo" aria-label="Filtrar por tipo">
+              <option value="todos">Todos los tipos</option>
+              <option value="ingreso">Solo ingresos</option>
+              <option value="gasto">Solo gastos</option>
+            </select>
+            <select id="filtro-categoria" aria-label="Filtrar por categoría">
+              <option value="todas">Todas las categorías</option>
+              <option value="Comida">Comida</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Hogar">Hogar</option>
+              <option value="Trabajo">Trabajo / Ingresos</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <span class="movement-count" id="cantidad-movimientos">0 movimientos</span>
+        </div>
+      </div>
+      <p class="empty-state" id="estado-vacio">
+        Aún no tienes movimientos. Agrega tu primer ingreso o gasto para comenzar.
+      </p>
+      <ul class="movement-list" id="lista-movimientos" aria-label="Movimientos registrados"></ul>
+    </section>
+  </main>
+</body>
+</html>
